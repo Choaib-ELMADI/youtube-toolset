@@ -1,0 +1,19 @@
+{
+	"name": "YouTube ToolSet",
+	"version": "1.0.0",
+	"description": "Enhance your YouTube experience with custom controls and tools.",
+
+	"manifest_version": 3,
+	"permissions": ["tabs"],
+	"host_permissions": ["https://*.youtube.com/watch*"],
+
+	"action": {
+		"default_icon": {
+			"16": "Images/logo.png",
+			"24": "Images/logo.png",
+			"32": "Images/logo.png"
+		},
+		"default_title": "Smarter video control with YouTube ToolSet",
+		"default_popup": "index.html"
+	}
+}
