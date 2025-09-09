@@ -144,7 +144,46 @@ body {
 
                     &:hover {
                         color: var(--main_color);
-                        border-color: currentColor;
+                    }
+
+                    &.active {
+                        border-color: var(--main_color);
+                        background: var(--main_color);
+                        color: var(--pop_bg_color);
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+
+            h1 {
+                font-size: 16px;
+                line-height: 20px;
+                font-weight: 600;
+                color: var(--secondary_color);
+            }
+
+            .buttons-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: .25rem;
+
+                button {
+                    background: transparent;
+                    outline: none;
+                    color: var(--secondary_color);
+                    border: 1px solid currentColor;
+                    border-radius: 8px;
+                    padding-block: .5rem;
+                    cursor: pointer;
+
+                    &:hover {
+                        color: var(--main_color);
                     }
 
                     &.active {

@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 	const speedButtons = Array.from(
 		document.getElementsByClassName("speed-button")
 	);
+	const hideTimelineBtn = document.getElementById("hide-timeline");
+	const showTimelineBtn = document.getElementById("show-timeline");
 
 	// .- -- --- //
 
@@ -53,5 +55,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 			speedButtons.forEach((button) => button.classList.remove("active"));
 			button.classList.add("active");
 		});
+	});
+
+	hideTimelineBtn.addEventListener("click", () => {
+		chrome.tabs.sendMessage(currentTab.id, {
+			action: "HIDE_TIMELINE",
+		});
+		hideTimelineBtn.classList.add("active");
+		showTimelineBtn.classList.remove("active");
+	});
+	showTimelineBtn.addEventListener("click", () => {
+		chrome.tabs.sendMessage(currentTab.id, {
+			action: "SHOW_TIMELINE",
+		});
+		hideTimelineBtn.classList.remove("active");
+		showTimelineBtn.classList.add("active");
 	});
 });
