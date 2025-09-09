@@ -4,7 +4,7 @@
 	"description": "Enhance your YouTube experience with custom controls and tools.",
 
 	"manifest_version": 3,
-	"permissions": ["tabs"],
+	"permissions": ["scripting", "tabs"],
 	"host_permissions": ["https://*.youtube.com/watch*"],
 
 	"action": {
@@ -15,5 +15,12 @@
 		},
 		"default_title": "Smarter video control with YouTube ToolSet",
 		"default_popup": "index.html"
-	}
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://*.youtube.com/*"],
+			"js": ["content.js"],
+			"run_at": "document_idle"
+		}
+	]
 }

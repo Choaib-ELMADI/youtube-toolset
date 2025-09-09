@@ -10,6 +10,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 	const thumbnailContainerLinkImg = document.getElementById(
 		"thumbnail-container-link-img"
 	);
+	const speedButtons = Array.from(
+		document.getElementsByClassName("speed-button")
+	);
 
 	// .- -- --- //
 
@@ -29,4 +32,26 @@ document.addEventListener("DOMContentLoaded", async () => {
 	thumbnailContainerTopLink.href = `https://i.ytimg.com/vi/${currentVideoId}/maxresdefault.jpg`;
 	thumbnailContainerLink.href = `https://i.ytimg.com/vi/${currentVideoId}/maxresdefault.jpg`;
 	thumbnailContainerLinkImg.src = `https://i.ytimg.com/vi/${currentVideoId}/maxresdefault.jpg`;
+
+	speedButtons.forEach((button) => {
+		chrome.tabs.sendMessage(
+			currentTab.id,
+			{ action: "GET_PLAYBACK_RATE" },
+			(response) => {
+				if (response?.playbackRate === parseFloat(button.dataset.speed)) {
+					button.classList.add("active");
+				}
+			}
+		);
+
+		button.addEventListener("click", () => {
+			chrome.tabs.sendMessage(currentTab.id, {
+				action: "SET_PLAYBACK_RATE",
+				value: parseFloat(button.dataset.speed),
+			});
+
+			speedButtons.forEach((button) => button.classList.remove("active"));
+			button.classList.add("active");
+		});
+	});
 });
