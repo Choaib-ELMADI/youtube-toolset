@@ -59,6 +59,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 		});
 	});
 
+	chrome.tabs.sendMessage(
+		currentTab.id,
+		{ action: "GET_TIMELINE_STATUS" },
+		(response) => {
+			if (response?.timelineStatus === false) {
+				hideTimelineBtn.classList.add("active");
+				showTimelineBtn.classList.remove("active");
+			} else {
+				hideTimelineBtn.classList.remove("active");
+				showTimelineBtn.classList.add("active");
+			}
+		}
+	);
+
 	hideTimelineBtn.addEventListener("click", () => {
 		chrome.tabs.sendMessage(currentTab.id, {
 			action: "HIDE_TIMELINE",

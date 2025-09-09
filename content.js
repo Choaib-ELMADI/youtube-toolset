@@ -16,6 +16,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 		video.playbackRate = message.value;
 	}
 
+	if (message.action === "GET_TIMELINE_STATUS") {
+		sendResponse({
+			timelineStatus:
+				ytpChromeBottom.style.display === "none" ||
+				ytpGradientBottom.style.display === "none"
+					? false
+					: true,
+		});
+	}
+
 	if (message.action === "HIDE_TIMELINE") {
 		if (ytpChromeBottom) {
 			ytpChromeBottom.style.display = "none";
