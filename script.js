@@ -88,6 +88,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 		showTimelineBtn.classList.add("active");
 	});
 
+	chrome.tabs.sendMessage(
+		currentTab.id,
+		{ action: "GET_POPUPS_STATUS" },
+		(response) => {
+			if (response?.popupsStatus === false) {
+				hidePopupsBtn.classList.add("active");
+				showPopupsBtn.classList.remove("active");
+			} else {
+				hidePopupsBtn.classList.remove("active");
+				showPopupsBtn.classList.add("active");
+			}
+		}
+	);
+
 	hidePopupsBtn.addEventListener("click", () => {
 		chrome.tabs.sendMessage(currentTab.id, {
 			action: "HIDE_POPUPS",

@@ -46,6 +46,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 		}
 	}
 
+	if (message.action === "GET_POPUPS_STATUS") {
+		if (endScreenPopups.length > 0) {
+			sendResponse({
+				popupsStatus:
+					endScreenPopups[0].style.display === "none" ? false : true,
+			});
+		}
+	}
+
 	if (message.action === "HIDE_POPUPS") {
 		if (endScreenPopups.length > 0) {
 			endScreenPopups.forEach((element) => {
