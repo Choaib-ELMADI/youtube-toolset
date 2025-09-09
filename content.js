@@ -4,6 +4,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 	)[0];
 	const ytpChromeBottom = document.querySelector(".ytp-chrome-bottom");
 	const ytpGradientBottom = document.querySelector(".ytp-gradient-bottom");
+	const endScreenPopups = Array.from(
+		document.getElementsByClassName("ytp-ce-element")
+	);
 
 	if (message.action === "GET_PLAYBACK_RATE") {
 		sendResponse({ playbackRate: video?.playbackRate || 1 });
@@ -30,6 +33,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 		if (ytpGradientBottom) {
 			ytpGradientBottom.style.display = "";
+		}
+	}
+
+	if (message.action === "HIDE_POPUPS") {
+		if (endScreenPopups.length > 0) {
+			endScreenPopups.forEach((element) => {
+				element.style.display = "none";
+			});
+		}
+	}
+
+	if (message.action === "SHOW_POPUPS") {
+		if (endScreenPopups.length > 0) {
+			endScreenPopups.forEach((element) => {
+				element.style.display = "";
+			});
 		}
 	}
 

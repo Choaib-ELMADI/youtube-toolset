@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 	);
 	const hideTimelineBtn = document.getElementById("hide-timeline");
 	const showTimelineBtn = document.getElementById("show-timeline");
+	const hidePopupsBtn = document.getElementById("hide-popups");
+	const showPopupsBtn = document.getElementById("show-popups");
 
 	// .- -- --- //
 
@@ -70,5 +72,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 		});
 		hideTimelineBtn.classList.remove("active");
 		showTimelineBtn.classList.add("active");
+	});
+
+	hidePopupsBtn.addEventListener("click", () => {
+		chrome.tabs.sendMessage(currentTab.id, {
+			action: "HIDE_POPUPS",
+		});
+		hidePopupsBtn.classList.add("active");
+		showPopupsBtn.classList.remove("active");
+	});
+	showPopupsBtn.addEventListener("click", () => {
+		chrome.tabs.sendMessage(currentTab.id, {
+			action: "SHOW_POPUPS",
+		});
+		hidePopupsBtn.classList.remove("active");
+		showPopupsBtn.classList.add("active");
 	});
 });
