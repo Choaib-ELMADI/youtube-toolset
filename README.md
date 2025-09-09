@@ -53,7 +53,7 @@ YouTube ToolSet requires the following permissions:
 
 - **Tabs:** To inject and manage video controls on the YouTube tab.
 - **Scripting:** To run scripts that modify the YouTube page dynamically.
-- **Host Permissions (https://_.youtube.com/_):** To interact with YouTube pages only for enhancing video playback.
+- **Host Permissions (https://\*.youtube.com/\*):** To interact with YouTube pages only for enhancing video playback.
 
 ## Contributing
 
