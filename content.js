@@ -4,6 +4,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 	)[0];
 	const ytpChromeBottom = document.querySelector(".ytp-chrome-bottom");
 	const ytpGradientBottom = document.querySelector(".ytp-gradient-bottom");
+	const ytpChromeTop = document.querySelector(".ytp-chrome-top");
+	const ytpGradientTop = document.querySelector(".ytp-gradient-top");
 	const endScreenPopups = Array.from(
 		document.getElementsByClassName("ytp-ce-element")
 	);
@@ -20,7 +22,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 		sendResponse({
 			timelineStatus:
 				ytpChromeBottom.style.display === "none" ||
-				ytpGradientBottom.style.display === "none"
+				ytpGradientBottom.style.display === "none" ||
+				ytpChromeTop.style.display === "none" ||
+				ytpGradientTop.style.display === "none"
 					? false
 					: true,
 		});
@@ -34,6 +38,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 		if (ytpGradientBottom) {
 			ytpGradientBottom.style.display = "none";
 		}
+
+		if (ytpChromeTop) {
+			ytpChromeTop.style.display = "none";
+		}
+
+		if (ytpGradientTop) {
+			ytpGradientTop.style.display = "none";
+		}
 	}
 
 	if (message.action === "SHOW_TIMELINE") {
@@ -43,6 +55,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 		if (ytpGradientBottom) {
 			ytpGradientBottom.style.display = "";
+		}
+
+		if (ytpChromeTop) {
+			ytpChromeTop.style.display = "";
+		}
+
+		if (ytpGradientTop) {
+			ytpGradientTop.style.display = "";
 		}
 	}
 

@@ -14,14 +14,15 @@ YouTube ToolSet is a Chrome extension that enhances your YouTube experience with
 
 - **Custom Speed Control:** Watch videos at any speed you like, up to 10x.
 - **Thumbnail Viewer:** Preview video thumbnails.
-- **Hide Timeline:** Remove the timeline when it covers important on-screen content.
+- **Hide Timeline & Title in Fullscreen:** Remove the timeline and video title for a cleaner fullscreen experience.
 - **Hide End Popups:** Get rid of channel and suggested video popups that appear at the end of videos.
 
 ## Releases
 
-| Version | Description                                                                                 |
-| ------- | ------------------------------------------------------------------------------------------- |
-| 1.0.0   | Initial release with core features: **custom speed**, **thumbnail viewer**, and **hide UI** |
+| Version | Description                                                                                                       |
+| ------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1.0.0   | Initial release with core features: **custom speed**, **thumbnail viewer**, and **hide UI**                       |
+| 1.1.0   | Added feature to **toggle timeline and video title together in fullscreen mode** for a cleaner viewing experience |
 
 ## Installation
 
